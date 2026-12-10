@@ -1,0 +1,14 @@
+# --- Personal: never commit -------------------------------------------------
+# Your own question bank and the page data generated from it
+data/bank.json
+data/questions.js
+# Exported progress files (Stats -> Export progress)
+fs-rules-progress-*.json
+
+# --- Local / editor / OS ----------------------------------------------------
+.DS_Store
+node_modules/
+.vscode/
+.idea/
+.claude/settings.local.json
+*.log

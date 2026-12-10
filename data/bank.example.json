@@ -1,0 +1,245 @@
+{
+  "title": "Example question bank",
+  "short_title": "Example bank",
+  "source": "Made-up questions that show the format. Replace with your own bank (see README).",
+  "note": "Answers paraphrase the rulebook; the rule number is the authority.",
+  "criticality_levels": {
+    "critical": "Safety-relevant or core to how the HV system works; you must know it cold.",
+    "important": "Needed to design and pass inspection; know the gist and key numbers.",
+    "good_to_know": "Markings, symbols, exact geometry, specific models, procedure trivia."
+  },
+  "schema": {
+    "id": "unique id: section + counter",
+    "rules": "rule numbers the question tests (first is primary)",
+    "section": "subsection for grouping, e.g. EV 4.10",
+    "chapter": "e.g. EV 4",
+    "cross_rule": "true if it ties several rules together",
+    "type": "multiple_choice | true_false | open",
+    "options": "choices (multiple_choice, true_false)",
+    "answer_index": "index into options",
+    "answer": "correct text / boolean / model answer for open",
+    "explanation": "extra context, may be empty",
+    "keypoints": "open questions only: phrases the typed answer is checked against; ALL non-optional points must be hit for a correct answer. ' | ' separates alternatives, a leading '? ' marks an optional point (e.g. calculation working), text in (parentheses) is shown but not required"
+  },
+  "count": 10,
+  "questions": [
+    {
+      "id": "EX1.1-01",
+      "rules": [
+        "EX 1.1.1"
+      ],
+      "section": "EX 1.1",
+      "section_title": "Ohm's law",
+      "chapter": "EX 1",
+      "chapter_title": "Circuit basics",
+      "cross_rule": false,
+      "type": "multiple_choice",
+      "criticality": "critical",
+      "question": "A 12 V source drives a 4 Ω resistor. What current flows?",
+      "options": [
+        "3 A",
+        "48 A",
+        "0.33 A",
+        "16 A"
+      ],
+      "answer_index": 0,
+      "answer": "3 A",
+      "explanation": "I = V / R = 12 V / 4 Ω."
+    },
+    {
+      "id": "EX1.1-02",
+      "rules": [
+        "EX 1.1.2"
+      ],
+      "section": "EX 1.1",
+      "section_title": "Ohm's law",
+      "chapter": "EX 1",
+      "chapter_title": "Circuit basics",
+      "cross_rule": false,
+      "type": "true_false",
+      "criticality": "important",
+      "question": "Two 10 Ω resistors in series have a total resistance of 5 Ω.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer": false,
+      "explanation": "In series resistances add: 20 Ω. 5 Ω is the parallel value."
+    },
+    {
+      "id": "EX1.1-03",
+      "rules": [
+        "EX 1.1.1"
+      ],
+      "section": "EX 1.1",
+      "section_title": "Ohm's law",
+      "chapter": "EX 1",
+      "chapter_title": "Circuit basics",
+      "cross_rule": false,
+      "type": "open",
+      "criticality": "good_to_know",
+      "question": "Name the three quantities in Ohm's law and their units.",
+      "answer": "Voltage in volts (V), current in amperes (A), resistance in ohms (Ω).",
+      "explanation": "",
+      "keypoints": [
+        "voltage (volts)",
+        "current (amperes)",
+        "resistance (ohms)"
+      ]
+    },
+    {
+      "id": "EX1.2-01",
+      "rules": [
+        "EX 1.2.1"
+      ],
+      "section": "EX 1.2",
+      "section_title": "Power",
+      "chapter": "EX 1",
+      "chapter_title": "Circuit basics",
+      "cross_rule": false,
+      "type": "multiple_choice",
+      "criticality": "important",
+      "question": "How much power does a 100 Ω resistor dissipate at 0.1 A?",
+      "options": [
+        "1 W",
+        "10 W",
+        "0.1 W",
+        "100 W"
+      ],
+      "answer_index": 0,
+      "answer": "1 W",
+      "explanation": "P = I² × R = 0.01 × 100."
+    },
+    {
+      "id": "EX1.2-02",
+      "rules": [
+        "EX 1.2.1"
+      ],
+      "section": "EX 1.2",
+      "section_title": "Power",
+      "chapter": "EX 1",
+      "chapter_title": "Circuit basics",
+      "cross_rule": false,
+      "type": "open",
+      "criticality": "critical",
+      "question": "A 600 V pack delivers 50 kW. What current flows?",
+      "answer": "50 kW / 600 V ≈ 83.3 A.",
+      "explanation": "",
+      "keypoints": [
+        "83.3 A",
+        "? 50 kW / 600 V"
+      ]
+    },
+    {
+      "id": "EX2.1-01",
+      "rules": [
+        "EX 2.1.1"
+      ],
+      "section": "EX 2.1",
+      "section_title": "Before you touch it",
+      "chapter": "EX 2",
+      "chapter_title": "Working safely",
+      "cross_rule": false,
+      "type": "true_false",
+      "criticality": "critical",
+      "question": "A circuit is safe to touch as soon as the main switch is off.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 1,
+      "answer": false,
+      "explanation": "Always verify zero voltage with a meter first: capacitors can stay charged."
+    },
+    {
+      "id": "EX2.1-02",
+      "rules": [
+        "EX 2.1.2"
+      ],
+      "section": "EX 2.1",
+      "section_title": "Before you touch it",
+      "chapter": "EX 2",
+      "chapter_title": "Working safely",
+      "cross_rule": false,
+      "type": "open",
+      "criticality": "critical",
+      "question": "What do you do before working on a de-energised high-voltage circuit?",
+      "answer": "Switch it off, secure it against re-energising (lockout/tagout), then verify zero voltage with a tested meter.",
+      "explanation": "",
+      "keypoints": [
+        "switch off",
+        "lockout/tagout | locked out | secured against re-energising",
+        "verify zero voltage (with a tested meter)"
+      ]
+    },
+    {
+      "id": "EX2.1-03",
+      "rules": [
+        "EX 2.1.3"
+      ],
+      "section": "EX 2.1",
+      "section_title": "Before you touch it",
+      "chapter": "EX 2",
+      "chapter_title": "Working safely",
+      "cross_rule": false,
+      "type": "multiple_choice",
+      "criticality": "critical",
+      "question": "Why can a disconnected DC circuit still be dangerous?",
+      "options": [
+        "Capacitors can stay charged",
+        "DC flows backwards after disconnecting",
+        "Wires store current",
+        "It can't: disconnected means safe"
+      ],
+      "answer_index": 0,
+      "answer": "Capacitors can stay charged",
+      "explanation": ""
+    },
+    {
+      "id": "EX2.2-01",
+      "rules": [
+        "EX 2.2.1"
+      ],
+      "section": "EX 2.2",
+      "section_title": "Equipment",
+      "chapter": "EX 2",
+      "chapter_title": "Working safely",
+      "cross_rule": false,
+      "type": "true_false",
+      "criticality": "important",
+      "question": "Insulated gloves should be checked for damage before every use.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer_index": 0,
+      "answer": true,
+      "explanation": ""
+    },
+    {
+      "id": "EX2.2-02",
+      "rules": [
+        "EX 2.2.2",
+        "EX 1.1.1"
+      ],
+      "section": "EX 2.2",
+      "section_title": "Equipment",
+      "chapter": "EX 2",
+      "chapter_title": "Working safely",
+      "cross_rule": true,
+      "type": "multiple_choice",
+      "criticality": "important",
+      "question": "Your meter is rated CAT III 600 V. Can you use it on an 800 V system?",
+      "options": [
+        "No: its rating must be at least the system voltage",
+        "Yes, CAT III covers everything",
+        "Yes, if you measure quickly",
+        "Only with gloves on"
+      ],
+      "answer_index": 0,
+      "answer": "No: its rating must be at least the system voltage",
+      "explanation": ""
+    }
+  ]
+}
