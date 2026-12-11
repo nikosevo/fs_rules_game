@@ -60,6 +60,9 @@ const cases = [
   ["T11.6-03", "restart the LV system, or by itself after the fault is gone for 10 s", "pass"],
   ["T11.6-03", "after 10 s", "fail"],
   ["T11.6-03", "reset lvs or after 5 s", "fail"],
+  ["T11.6-03", "10seconds of no impaussibility, LV power cycle", "pass"],
+  ["T11.6-03", "10 seconds of implausibility, LV power cycle", "fail"], // lost the "no"
+  ["T11.6-03", "LV power cycle or 10 s", "fail"],
   ["EV6.1-07", "it latches open (non programmable) and only someone at the car who is not the driver can reset it manually", "pass"],
   ["EV6.1-07", "driver can reset it", "fail"],
   ["EV4.10-03", "lv on, both airs open, precharge relay open, voltage in the accumulator container below 60V", "pass"],

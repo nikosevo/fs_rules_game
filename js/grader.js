@@ -45,7 +45,7 @@
     ["more than", "above"], ["greater than", "above"], ["higher than", "above"], ["over", "above"],
     ["less than", "below"], ["lower than", "below"], ["under", "below"],
     ["cannot", "not"], ["can t", "not"], ["mustn t", "not"], ["must not", "not"], ["don t", "not"],
-    ["doesn t", "not"], ["isn t", "not"], ["never", "not"], ["no", "not"],
+    ["doesn t", "not"], ["isn t", "not"], ["never", "not"], ["no", "not"], ["without", "not"],
     ["one", "1"], ["two", "2"], ["three", "3"], ["four", "4"], ["five", "5"], ["six", "6"], ["ten", "10"],
     ["twice", "2"], ["half", "0.5"],
     // same idea, different words
@@ -56,6 +56,9 @@
 ["failure", "fail"], ["failed", "fail"], ["fails", "fail"], ["failing", "fail"],
         ["implausibility", "fault"], ["implausible", "fault"], ["condition", "fault"], ["error", "fault"],
   ].sort((a, b) => b[0].length - a[0].length);
+  // single long words from PHRASES, matched with typo tolerance
+  const FUZZY_KEYS_LIST = PHRASES.map(([from]) => from).filter((f) => /^[a-z]{8,}$/.test(f));
+  const FUZZY_KEYS = new Set(FUZZY_KEYS_LIST);
   const PHRASE_RE = PHRASES.map(([from, to]) => [new RegExp(`\\b${from}\\b`, "g"), ` ${to} `]);
 
   // unit spelling -> [base unit, factor]
@@ -98,6 +101,9 @@
       .replace(/\.(?!\d)/g, " ")                      // sentence dots, keep decimals
       .replace(/\/(?!v\b|volt\b)/g, " ")              // "AIRs/IMD" -> words, keep "ohm/v"
       .replace(/\s+/g, " ");
+    // Typo-tolerant synonyms: "impaussibility" -> "implausibility" before the phrase map runs.
+    s = s.replace(/[a-z]{8,}/g, (w) => FUZZY_KEYS.has(w) ? w
+      : FUZZY_KEYS_LIST.find((k) => Math.abs(k.length - w.length) <= 2 && lev(k, w, k.length >= 9 ? 2 : 1) <= (k.length >= 9 ? 2 : 1)) || w);
     for (const [re, to] of PHRASE_RE) s = s.replace(re, to);
     return s.replace(/\s+/g, " ").trim();
   }
