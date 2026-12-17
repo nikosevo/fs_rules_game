@@ -14,12 +14,16 @@
     "section": "subsection for grouping, e.g. EV 4.10",
     "chapter": "e.g. EV 4",
     "cross_rule": "true if it ties several rules together",
-    "type": "multiple_choice | true_false | open",
+    "type": "multiple_choice | true_false | open | select_all | order",
     "options": "choices (multiple_choice, true_false)",
     "answer_index": "index into options",
-    "answer": "correct text / boolean / model answer for open",
+    "answer": "correct text / boolean / model answer, shown after answering",
     "explanation": "extra context, may be empty",
-    "keypoints": "open questions only: phrases the typed answer is checked against; ALL non-optional points must be hit for a correct answer. ' | ' separates alternatives, a leading '? ' marks an optional point (e.g. calculation working), text in (parentheses) is shown but not required"
+    "keypoints": "open questions only: phrases the typed answer is checked against; ALL non-optional points must be hit for a correct answer. ' | ' separates alternatives, a leading '? ' marks an optional point (e.g. calculation working), text in (parentheses) is shown but not required",
+    "true_statements": "select_all only: statements that are true. Each attempt shows 6 options with a random number (at least 1) of true ones; correct = exactly the true ones ticked",
+    "false_statements": "select_all only: plausible but false statements (wrong numbers, wrong items)",
+    "steps": "order only: the real steps, in the right order",
+    "decoys": "order only: fake steps mixed in (up to 10 cards shown); correct = exactly the real steps, in order"
   },
   "count": 10,
   "questions": [
@@ -77,15 +81,22 @@
       "chapter": "EX 1",
       "chapter_title": "Circuit basics",
       "cross_rule": false,
-      "type": "open",
+      "type": "select_all",
       "criticality": "good_to_know",
-      "question": "Name the three quantities in Ohm's law and their units.",
+      "question": "Which statements about Ohm's law are true?",
       "answer": "Voltage in volts (V), current in amperes (A), resistance in ohms (Ω).",
       "explanation": "",
-      "keypoints": [
-        "voltage (volts)",
-        "current (amperes)",
-        "resistance (ohms)"
+      "true_statements": [
+        "Voltage is measured in volts",
+        "Current is measured in amperes",
+        "Resistance is measured in ohms",
+        "Current = voltage / resistance"
+      ],
+      "false_statements": [
+        "Resistance is measured in watts",
+        "Current is measured in volts",
+        "Voltage = current / resistance",
+        "Doubling the resistance at the same voltage doubles the current"
       ]
     },
     {
@@ -162,15 +173,22 @@
       "chapter": "EX 2",
       "chapter_title": "Working safely",
       "cross_rule": false,
-      "type": "open",
+      "type": "order",
       "criticality": "critical",
       "question": "What do you do before working on a de-energised high-voltage circuit?",
       "answer": "Switch it off, secure it against re-energising (lockout/tagout), then verify zero voltage with a tested meter.",
       "explanation": "",
-      "keypoints": [
-        "switch off",
-        "lockout/tagout | locked out | secured against re-energising",
-        "verify zero voltage (with a tested meter)"
+      "steps": [
+        "Switch the circuit off",
+        "Lock it out and tag it so nobody can switch it back on",
+        "Test your meter on a known live source",
+        "Verify zero voltage on the circuit"
+      ],
+      "decoys": [
+        "Remove your gloves for better grip",
+        "Ask someone to hold the switch off by hand",
+        "Wait 2 seconds, then start working",
+        "Short the terminals with a screwdriver to check"
       ]
     },
     {

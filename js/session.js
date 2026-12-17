@@ -50,6 +50,16 @@
     return payload;
   }
 
+  // Cards for a select_all / order question: drawn once per question per session,
+  // so a reload shows the same cards.
+  function draw(q) {
+    const s = active();
+    s.draws ||= {};
+    if (!s.draws[q.id]) { s.draws[q.id] = App.cards.draw(q); store.setActive(s); }
+    return s.draws[q.id];
+  }
+  const { gradeSelect, gradeOrder } = App.cards;
+
   function next() {
     const s = active();
     s.i++;
@@ -104,5 +114,5 @@
     store.setActive(null);
   }
 
-  App.session = { start, startDaily, isDaily, active, answer, next, finish, abandon };
+  App.session = { start, startDaily, isDaily, active, draw, gradeSelect, gradeOrder, answer, next, finish, abandon };
 })();

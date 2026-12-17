@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team tests · FS Rules Drill</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5531a'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M18 4 8 18h7l-2 10 11-15h-7z"/></svg>
+        <span>FS Rules <b>Drill</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Practice</a>
+        <a href="team.html" class="active">Team tests</a>
+        <a href="leader.html">Leader</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view" class="container"></main>
+
+  <!-- Supabase connection: fill in js/team/config.js (see supabase/schema.sql and the README) -->
+  <script src="js/team/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/grader.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/team/db.js"></script>
+  <script src="js/team/common.js"></script>
+  <script src="js/team/take.js"></script>
+</body>
+</html>

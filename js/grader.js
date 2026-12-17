@@ -6,7 +6,7 @@
 // when enough of its terms appear in the typed answer.
 //
 // It checks words and numbers, not meaning. The test marks an answer correct
-// only when every required key point is a full hit (`passed`).
+// when no required key point is missing: ✓ (hit) and ~ (close enough) both count.
 //
 // Key points come from `question.keypoints` in the JSON. A point may list
 // alternatives separated by " | " ("photographs | photos"). Without keypoints the
@@ -54,7 +54,14 @@
     ["cycling", "powercycle"], ["cycled", "powercycle"], ["cycle", "powercycle"],
     ["restarting", "powercycle"], ["restart", "powercycle"], ["rebooting", "powercycle"], ["reboot", "powercycle"],
 ["failure", "fail"], ["failed", "fail"], ["fails", "fail"], ["failing", "fail"],
-        ["implausibility", "fault"], ["implausible", "fault"], ["condition", "fault"], ["error", "fault"],
+    ["disconnecting", "disable"], ["disconnects", "disable"], ["disconnected", "disable"], ["disconnect", "disable"],
+    ["disabling", "disable"], ["disables", "disable"], ["disabled", "disable"],
+    ["deactivates", "disable"], ["deactivate", "disable"], ["cuts off", "disable"], ["cut off", "disable"],
+    ["separately", "different"], ["separate", "different"], ["distinct", "different"],
+    ["wires", "line"], ["wire", "line"], ["lines", "line"],
+    ["leads to", "gives"], ["lead to", "gives"], ["results in", "gives"], ["produces", "gives"], ["produce", "gives"],
+    ["causes", "gives"], ["cause", "gives"], ["give", "gives"],
+    ["implausibility", "fault"], ["implausible", "fault"], ["condition", "fault"], ["error", "fault"],
   ].sort((a, b) => b[0].length - a[0].length);
   // single long words from PHRASES, matched with typo tolerance
   const FUZZY_KEYS_LIST = PHRASES.map(([from]) => from).filter((f) => /^[a-z]{8,}$/.test(f));
@@ -82,7 +89,7 @@
     "that this these those which who whom as each every all any must may should shall can could will would " +
     "only also eg e g ie i etc than then so if when while per there their them they has have had do does " +
     "via both either other some such same what where how up out off own just very well x " +
-    "after before until once whenever again " +
+    "after before until once whenever again between gives " +
     "atleast atmost above below").split(" "));
 
   function normalize(text) {
@@ -189,7 +196,9 @@ const close = (a, b) => Math.abs(a - b) <= Math.max(1e-9, Math.abs(b) * 0.01);
     const ratio = got / total;
     // "not obstructed" vs "obstructed": a dropped negation can never be a full hit
     const negOk = !k.words.includes("not") || words.includes("not");
-    const status = ratio >= HIT && numsOk && negOk ? "hit" : ratio >= PARTIAL ? "partial" : "miss";
+    // A wrong/missing number is a miss. A missing "not" can't be a full hit, but it can be
+    // ~ (close enough): "ESO must be present" is the same rule as "locked OFF when no ESO present".
+    const status = !numsOk ? "miss" : ratio >= HIT && negOk ? "hit" : ratio >= PARTIAL ? "partial" : "miss";
     return { ratio, status };
   }
 
@@ -255,9 +264,9 @@ const close = (a, b) => Math.abs(a - b) <= Math.max(1e-9, Math.abs(b) * 0.01);
     const score = counted.length ? (hits + 0.5 * partials) / counted.length : 0;
     const verdict = !typed.words.length && !typed.nums.length ? "empty"
       : score >= 0.75 ? "right" : score >= 0.25 ? "partial" : "wrong";
-    // Strict pass/fail used by the test: every required (non-optional) point must be a full hit.
+    // Pass/fail used by the test: every required (non-optional) point must be ✓ or ~ (close enough).
     const required = points.filter((p) => !p.optional);
-    const requiredHit = required.filter((p) => p.status === "hit").length;
+    const requiredHit = required.filter((p) => p.status !== "miss").length;
     const passed = required.length > 0 && requiredHit === required.length;
     return { points, hits, partials, score, verdict, passed, requiredHit, required: required.length };
   }

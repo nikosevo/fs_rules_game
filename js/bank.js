@@ -68,5 +68,6 @@
     topics,
     topic: (id) => topics.find((t) => t.id === id),
     countBy,
+    card: (q, ref) => App.cards.card(q, ref),
   };
 })();

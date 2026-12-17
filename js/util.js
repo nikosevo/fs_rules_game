@@ -48,6 +48,6 @@ App.util = {
   },
 
   typeLabel(type) {
-    return { multiple_choice: "Multiple choice", true_false: "True / false", open: "Recall" }[type] || type;
+    return { multiple_choice: "Multiple choice", true_false: "True / false", open: "Recall", select_all: "Select all", order: "Put in order" }[type] || type;
   },
 };

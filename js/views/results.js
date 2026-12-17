@@ -5,16 +5,21 @@
 
   function missedItem(id, ans) {
     const q = bank.get(id);
+    const cards = q.type === "select_all" || q.type === "order";
     const yours = q.type === "open"
       ? (ans?.text ? `You wrote: “${esc(ans.text)}”` : "No answer typed")
+      : cards ? ""
       : `You said: ${esc(q.options[ans?.choice] ?? "—")}`;
-    const checklist = q.type === "open" && ans?.text !== undefined ? ui.keypoints(App.grader.grade(q, ans.text || "")) : "";
-    const right = q.type === "open" ? q.answer : q.options[q.answer_index];
+    const checklist = q.type === "open" && ans?.text !== undefined ? ui.keypoints(App.grader.grade(q, ans.text || ""))
+      : q.type === "select_all" && ans?.shown ? ui.selectReview(q, ans)
+      : q.type === "order" && ans?.seq ? ui.orderReview(q, ans)
+      : "";
+    const right = q.options ? q.options[q.answer_index] : q.answer;
     return `
       <li class="miss">
         <div class="miss-head">${ui.critChip(q.criticality)} <span class="q-section">${esc(q.section)} · ${esc(q.section_title)}</span></div>
         <p class="miss-q">${esc(q.question)}</p>
-        <p class="miss-yours">${yours}</p>
+        ${yours ? `<p class="miss-yours">${yours}</p>` : ""}
         ${checklist}
         <p class="miss-right"><span class="label">Answer</span> ${esc(right)}</p>
         ${q.explanation ? `<p class="muted small">${esc(q.explanation)}</p>` : ""}

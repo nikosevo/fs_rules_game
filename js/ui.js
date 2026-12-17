@@ -1,6 +1,6 @@
 // Reusable UI fragments (return HTML strings).
 (function () {
-  const { esc, pct, critLabel, typeLabel } = App.util;
+  const { esc, pct, plural, critLabel, typeLabel } = App.util;
 
   const STATES = [
     ["mastered", "Mastered", "right twice in a row"],
@@ -74,7 +74,7 @@
     // Key-point checklist for a graded recall answer (g = App.grader.grade(...)).
     keypoints(g) {
       if (!g.points.length) return "";
-      const MARK = { hit: ["✓", "Hit"], partial: ["~", "Partly"], miss: ["✕", "Missing"] };
+      const MARK = { hit: ["✓", "Hit"], partial: ["~", "Close enough: counts as correct"], miss: ["✕", "Missing"] };
       return `
         <div class="kp">
           <div class="kp-head">
@@ -88,6 +88,54 @@
               <span class="kp-icon" title="${word}" aria-label="${word}">${icon}</span>
               <span>${esc(p.label)}${p.optional ? ` <em class="muted small">(optional)</em>` : ""}</span></li>`;
           }).join("")}</ul>
+        </div>`;
+    },
+
+    // select_all answer, marked: what you ticked against what is true.
+    selectReview(q, a) {
+      const picked = new Set(a.picked || []);
+      const missed = a.shown.filter((r) => r[0] === "t" && !picked.has(r)).length;
+      const wrong = [...picked].filter((r) => r[0] !== "t").length;
+      return `
+        <div class="kp">
+          <div class="kp-head">
+            <span class="label">Your picks</span>
+            <span class="kp-verdict ${a.correct ? "kp-right" : "kp-wrong"}">${a.correct ? "✓ Correct" :
+              `✕ Not quite · ${[missed && `${missed} true missed`, wrong && `${wrong} false ticked`].filter(Boolean).join(", ")}`}</span>
+          </div>
+          <ul class="marks">${a.shown.map((r) => {
+            const truth = r[0] === "t", on = picked.has(r);
+            const [cls, icon, note] = on && truth ? ["mk-ok", "✓", "true"]
+              : on ? ["mk-bad", "✕", "false, but you ticked it"]
+              : truth ? ["mk-miss", "!", "true, you missed it"]
+              : ["mk-dim", "·", "false"];
+            return `<li class="${cls}"><span class="kp-icon" aria-hidden="true">${icon}</span>
+              <span>${esc(App.cards.card(q, r))} <em class="mk-note">${note}</em></span></li>`;
+          }).join("")}</ul>
+        </div>`;
+    },
+
+    // order answer: your sequence, marked, then the correct one.
+    orderReview(q, a) {
+      const seq = a.seq || [];
+      const left = q.steps.map((_, i) => "s" + i).filter((r) => !seq.includes(r)).length;
+      return `
+        <div class="kp">
+          <div class="kp-head">
+            <span class="label">Your order</span>
+            <span class="kp-verdict ${a.correct ? "kp-right" : "kp-wrong"}">${a.correct ? "✓ Correct" : "✕ Not quite"}</span>
+          </div>
+          ${seq.length ? `<ol class="marks">${seq.map((r, i) => {
+            const n = Number(r.slice(1));
+            const [cls, icon, note] = r === "s" + i ? ["mk-ok", "✓", ""]
+              : r[0] === "s" ? ["mk-bad", "✕", `belongs at #${n + 1}`]
+              : ["mk-bad", "✕", "not a real step"];
+            return `<li class="${cls}"><span class="kp-icon" aria-hidden="true">${icon}</span>
+              <span><b class="mk-num">${i + 1}.</b> ${esc(App.cards.card(q, r))}${note ? ` <em class="mk-note">${note}</em>` : ""}</span></li>`;
+          }).join("")}</ol>` : `<p class="muted small">No steps placed.</p>`}
+          ${left ? `<p class="mk-left">${plural(left, "real step")} left out.</p>` : ""}
+          ${a.correct ? "" : `<span class="label kp-sub">Correct order</span>
+          <ol class="marks">${q.steps.map((t, i) => `<li class="mk-ok"><span class="kp-icon" aria-hidden="true">${i + 1}</span><span>${esc(t)}</span></li>`).join("")}</ol>`}
         </div>`;
     },
 
